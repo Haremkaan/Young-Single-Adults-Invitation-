@@ -1,0 +1,378 @@
+/* ============================================
+   GIF GALA – styles.css
+   Aesthetic: Maximalist Pop / Neon Arcade
+   ============================================ */
+
+/* ---- RESET & BASE ----
+   Removes default browser spacing and sizing quirks */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---- CSS VARIABLES ----
+   Central color palette and font settings — change these to restyle the whole page */
+:root {
+  --yellow:   #FFE93E;
+  --pink:     #FF3FA4;
+  --cyan:     #00F0FF;
+  --purple:   #9B30FF;
+  --black:    #0A0A0F;
+  --white:    #FFFFFF;
+  --card-bg:  rgba(255,255,255,0.06);  /* Frosted glass card background */
+  --border:   rgba(255,255,255,0.15);  /* Subtle white border for cards */
+  --font-display: 'Boogaloo', cursive;  /* Big fun headline font */
+  --font-body:    'Nunito', sans-serif; /* Clean readable body font */
+  --radius: 20px; /* Rounded corners used throughout */
+}
+
+html { scroll-behavior: smooth; /* Smooth scrolling when jumping to sections */ }
+
+/* ---- BODY ----
+   Dark background, centered content, hides horizontal overflow from floating emojis */
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ============================================
+   FLOATING EMOJI BACKGROUND
+   Fixed behind all content — purely decorative
+   ============================================ */
+.emoji-bg {
+  position: fixed;  /* Stays in place as user scrolls */
+  inset: 0;
+  pointer-events: none; /* Clicks pass through to content below */
+  z-index: 0;
+  overflow: hidden;
+}
+
+.emoji-bg span {
+  position: absolute;
+  font-size: clamp(1.2rem, 3vw, 2.4rem); /* Scales with screen size */
+  opacity: 0.12; /* Very faint so it doesn't distract */
+  animation: floatEmoji linear infinite;
+  user-select: none;
+}
+
+/* Each emoji starts below the screen and floats upward at different speeds */
+.emoji-bg span:nth-child(1)  { left:  5%; animation-duration: 14s; animation-delay:  0s;  top: 110%; }
+.emoji-bg span:nth-child(2)  { left: 12%; animation-duration: 18s; animation-delay: -4s;  top: 110%; }
+.emoji-bg span:nth-child(3)  { left: 22%; animation-duration: 12s; animation-delay: -2s;  top: 110%; }
+.emoji-bg span:nth-child(4)  { left: 32%; animation-duration: 20s; animation-delay: -8s;  top: 110%; }
+.emoji-bg span:nth-child(5)  { left: 41%; animation-duration: 15s; animation-delay: -1s;  top: 110%; }
+.emoji-bg span:nth-child(6)  { left: 53%; animation-duration: 17s; animation-delay: -5s;  top: 110%; }
+.emoji-bg span:nth-child(7)  { left: 62%; animation-duration: 11s; animation-delay: -9s;  top: 110%; }
+.emoji-bg span:nth-child(8)  { left: 71%; animation-duration: 22s; animation-delay: -3s;  top: 110%; }
+.emoji-bg span:nth-child(9)  { left: 80%; animation-duration: 13s; animation-delay: -7s;  top: 110%; }
+.emoji-bg span:nth-child(10) { left: 88%; animation-duration: 19s; animation-delay: -6s;  top: 110%; }
+.emoji-bg span:nth-child(11) { left:  8%; animation-duration: 16s; animation-delay:-11s;  top: 110%; }
+.emoji-bg span:nth-child(12) { left: 48%; animation-duration: 24s; animation-delay:-13s;  top: 110%; }
+.emoji-bg span:nth-child(13) { left: 67%; animation-duration: 10s; animation-delay:-15s;  top: 110%; }
+.emoji-bg span:nth-child(14) { left: 76%; animation-duration: 21s; animation-delay: -2s;  top: 110%; }
+.emoji-bg span:nth-child(15) { left: 93%; animation-duration: 16s; animation-delay: -9s;  top: 110%; }
+
+/* Floats emoji from bottom of screen to top while spinning */
+@keyframes floatEmoji {
+  0%   { transform: translateY(0)   rotate(0deg);   opacity: 0.12; }
+  50%  { opacity: 0.2; }
+  100% { transform: translateY(-130vh) rotate(360deg); opacity: 0; }
+}
+
+/* ============================================
+   PAGE LAYOUT
+   Centered column, sits above the emoji layer
+   ============================================ */
+.container {
+  position: relative;
+  z-index: 1; /* Sits above the emoji background */
+  max-width: 680px;
+  margin: 0 auto; /* Center horizontally */
+  padding: 3rem 1.5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; /* Space between each section */
+}
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+.header {
+  text-align: center;
+  animation: slideDown 0.7s cubic-bezier(.22,1,.36,1) both; /* Slides in from above on load */
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Small yellow pill badge above the title */
+.badge {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  padding: 0.3em 1em;
+  border-radius: 999px; /* Fully rounded pill shape */
+  margin-bottom: 1rem;
+  animation: pulse 2s ease-in-out infinite; /* Gentle breathing effect */
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+/* Giant gradient title with a neon glow */
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 12vw, 6rem); /* Responsive — big on desktop, fits on mobile */
+  line-height: 1;
+  background: linear-gradient(135deg, var(--yellow), var(--pink), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* Makes the gradient show through the text */
+  filter: drop-shadow(0 0 30px rgba(255,62,164,0.5)); /* Pink glow */
+  margin-bottom: 0.15em;
+}
+
+/* Glowing cyan subtitle */
+.subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 4vw, 1.7rem);
+  color: var(--cyan);
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 12px var(--cyan); /* Neon glow effect */
+  margin-bottom: 0.6rem;
+}
+
+/* Muted date line */
+.date {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.55);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   CARDS — Description & Form
+   Frosted glass style panels
+   ============================================ */
+.description-card,
+.form-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  backdrop-filter: blur(12px);         /* Frosted glass blur */
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+  animation: fadeUp 0.6s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* Stagger the card entrance animations */
+.description-card { animation-delay: 0.15s; }
+.form-card        { animation-delay: 0.25s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.description-card p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.82);
+}
+.description-card p + p { margin-top: 0.8rem; }
+.description-card strong { color: var(--yellow); } /* Highlight key words in yellow */
+
+/* ============================================
+   CONFIRMATION MESSAGE
+   Hidden by default — shown by JavaScript after form submission
+   ============================================ */
+.confirmation {
+  background: linear-gradient(135deg, rgba(0,240,255,0.12), rgba(155,48,255,0.15));
+  border: 2px solid var(--cyan);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1) both; /* Bouncy pop-in effect */
+}
+
+/* The [hidden] attribute on the element keeps it invisible until JS removes it */
+.confirmation[hidden] { display: none; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.confirm-emoji {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.confirmation h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--cyan);
+  text-shadow: 0 0 12px var(--cyan);
+  margin-bottom: 0.4rem;
+}
+
+.confirmation p {
+  color: rgba(255,255,255,0.75);
+  font-size: 1rem;
+}
+
+/* ============================================
+   RSVP FORM ELEMENTS
+   ============================================ */
+
+/* Form section heading */
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--yellow);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+/* Wraps each label + input pair */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.4rem;
+}
+
+/* Labels above inputs */
+label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Red asterisk on required fields */
+.required { color: var(--pink); }
+
+/* Shared styles for text input and dropdown */
+input[type="email"],
+select {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s; /* Smooth focus glow transition */
+  appearance: none;
+  -webkit-appearance: none; /* Removes default browser dropdown arrow */
+}
+
+/* Cyan glow when a field is focused */
+input[type="email"]:focus,
+select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0,240,255,0.18);
+}
+
+input[type="email"]::placeholder { color: rgba(255,255,255,0.3); }
+
+/* Custom dropdown arrow using a pseudo-element */
+.field-group:has(select) { position: relative; }
+.field-group:has(select)::after {
+  content: '▾';
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cyan);
+  pointer-events: none; /* Arrow doesn't block clicks on the select */
+  font-size: 1rem;
+}
+
+/* Dark background for dropdown options (visible when opened) */
+select option { background: #1a1a2e; color: var(--white); }
+
+/* Red validation error text shown below a field */
+.error-msg {
+  font-size: 0.8rem;
+  color: var(--pink);
+  font-weight: 700;
+  min-height: 1em; /* Reserves space so layout doesn't jump */
+}
+
+/* Pink border and glow when a field fails validation */
+input.invalid,
+select.invalid {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(255,63,164,0.2);
+}
+
+/* ============================================
+   SUBMIT BUTTON
+   Full-width gradient button with a shimmer sweep
+   ============================================ */
+.submit-btn {
+  position: relative;
+  width: 100%;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  border: none;
+  border-radius: 14px;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  overflow: hidden; /* Clips the shimmer inside the button */
+  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(155,48,255,0.5);
+}
+
+/* Lifts button slightly on hover */
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(255,63,164,0.6);
+}
+
+/* Slight press-down effect on click */
+.submit-btn:active { transform: scale(0.98); }
+
+/* Animated white shimmer that sweeps across the button */
+.btn-shine {
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: skewX(-15deg); /* Diagonal angle on the shimmer */
+  animation: shineSweep 3s ease-in-out infinite;
+}
+
+@keyframes shineSweep {
+  0%   { left: -75%; }
+  50%  { left: 130%; } /* Sweeps all the way across */
+  100% { left: 130%; } /* Holds off-screen before repeating */
+}
+
+/* ============================================
+   RESPONSIVE — Mobile adjustments
+   Tightens padding on small screens
+   ============================================ */
+@media (max-width: 480px) {
+  .description-card, .form-card { padding: 1.4rem; }
+}
